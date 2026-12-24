@@ -19,3 +19,23 @@ Never post your configured user XML or API key in an issue. The template masks t
 ### Maintainer
 
 The template targets a public GHCR image. See [publication checklist](VEROEFFENTLICHEN.md) before submission. The application code, screenshots and icon are maintained in the linked application repository. The MIT license here covers the template repository.
+
+### Hoerspielbox
+
+Hoerspielbox is licensed separately under the
+[Hoerspielbox License (HBL) v1.0](https://github.com/Timo2488/Hoerspielbox/blob/main/LICENSE).
+
+Private and non-commercial use is permitted.
+Commercial use requires prior written permission from the copyright holder.
+
+Third-party components remain subject to their respective licenses.
+
+Copyright © 2026 Timo Heinsohn
+
+## License
+
+The Unraid templates, metadata and documentation contained in this
+repository are licensed under the [MIT License](LICENSE).
+
+This license does not extend to the applications, container images,
+source code, logos, icons or screenshots referenced by these templates.
