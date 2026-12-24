@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CommunityApplications>
+  <Profile>Timo2488 maintains Hoerspielbox, a German-language web player that lets children browse and play stories from a self-hosted Audiobookshelf library.</Profile>
+  <Icon>https://raw.githubusercontent.com/Timo2488/Hoerspielbox/main/icon.png</Icon>
+  <WebPage>https://github.com/Timo2488/Hoerspielbox</WebPage>
+  <DonateLink>https://ko-fi.com/hoerspielbox</DonateLink>
+  <DonateText>Support Hoerspielbox on Ko-fi</DonateText>
+</CommunityApplications>

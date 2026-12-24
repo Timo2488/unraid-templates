@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Container version="2">
+  <Name>hoerspielbox</Name>
+  <Repository>ghcr.io/timo2488/hoerspielbox:latest</Repository>
+  <Registry>https://github.com/Timo2488/Hoerspielbox/pkgs/container/hoerspielbox</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Timo2488/Hoerspielbox/issues</Support>
+  <Project>https://github.com/Timo2488/Hoerspielbox</Project>
+  <ReadMe>https://github.com/Timo2488/Hoerspielbox#readme</ReadMe>
+  <Overview>Hoerspielbox (Hörspielbox) is a German-language web player for children. Browse Audiobookshelf by cover, save favorites and use a sleep timer with an animated night sky. Optional loudness leveling reduces loud playback without changing the audio files. Use a separate Audiobookshelf account limited to the intended library.</Overview>
+  <Requires>A reachable Audiobookshelf server and an API key for a restricted user. Use on a trusted network.</Requires>
+  <Category>MediaApp:Books</Category>
+  <WebUI>http://[IP]:[PORT:3080]</WebUI>
+  <Icon>https://raw.githubusercontent.com/Timo2488/Hoerspielbox/main/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/Timo2488/Hoerspielbox/main/docs/screenshots/classic.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Timo2488/Hoerspielbox/main/docs/screenshots/classic-playing.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Timo2488/Hoerspielbox/main/docs/screenshots/coverflow.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Timo2488/Hoerspielbox/main/docs/screenshots/classic-night.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Timo2488/Hoerspielbox/main/docs/screenshots/classic-night-playing.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Timo2488/Hoerspielbox/main/docs/screenshots/coverflow-night.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Timo2488/Hoerspielbox/main/docs/screenshots/sleep-timer.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Timo2488/Hoerspielbox/main/docs/screenshots/starfield.webp</Screenshot>
+  <Config Name="WebUI port" Target="3080" Default="3080" Mode="tcp" Description="Host TCP port. Change this value if 3080 is already in use." Type="Port" Display="always" Required="true" Mask="false" />
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/hoerspielbox/data" Mode="rw" Description="Dedicated folder for favorites, cached covers and loudness data. Ownership is adjusted at startup. Never map a shared media folder here." Type="Path" Display="always" Required="true" Mask="false" />
+  <Config Name="Audiobookshelf URL" Target="ABS_URL" Default="" Mode="" Description="Base URL reachable from this container, e.g. http://192.168.1.20:13378. Do not use localhost." Type="Variable" Display="always" Required="true" Mask="false" />
+  <Config Name="Audiobookshelf API key" Target="ABS_API_KEY" Default="" Mode="" Description="Use a dedicated account with access only to the intended content. Enter the key without the Bearer prefix." Type="Variable" Display="always" Required="true" Mask="true" />
+  <Config Name="Library ID" Target="LIBRARY_ID" Default="" Mode="" Description="Optional Audiobookshelf library ID. Leave blank for all accessible libraries. Restrict access on the server as well." Type="Variable" Display="always" Required="false" Mask="false" />
+  <Config Name="Child name" Target="CHILD_NAME" Default="" Mode="" Description="Optional name shown in the title and bedtime greeting. Leave blank for a generic title." Type="Variable" Display="always" Required="false" Mask="false" />
+  <Config Name="Loudness leveling" Target="LOUDNESS" Default="false|true" Mode="" Description="Reduce loud playback using FFmpeg. First scan uses CPU and streams audio from Audiobookshelf. Originals stay unchanged." Type="Variable" Display="always" Required="false" Mask="false" />
+  <Config Name="Target loudness (LUFS)" Target="LOUDNESS_TARGET" Default="-23" Mode="" Description="Range -40 to -10 LUFS. Lower values are quieter. Used only when leveling is enabled." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Library refresh (minutes)" Target="REFRESH_MINUTES" Default="5" Mode="" Description="Whole minutes between client refreshes for stories and covers. 1 to 1440, or 0 to disable." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Screen after sleep timer" Target="SLEEP_SCREEN_END" Default="off|keep" Mode="" Description="off fades the player to black. keep leaves the starry sky visible." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Fixed number of stars" Target="STAR_COUNT" Default="0" Mode="" Description="1 to 200 for a fixed number. 0 uses the minimum and maximum below." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Minimum stars" Target="STAR_COUNT_MIN" Default="30" Mode="" Description="0 to 200. Used when the fixed number is 0. Keep at or below the maximum." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Maximum stars" Target="STAR_COUNT_MAX" Default="60" Mode="" Description="0 to 200. Used when the fixed number is 0. Keep at or above the minimum." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Star brightness" Target="STAR_BRIGHTNESS" Default="7" Mode="" Description="1 to 10. Set to 0 to disable both stars and shooting stars." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Star size" Target="STAR_SIZE" Default="1" Mode="" Description="Scale factor up to 4. Use 1 for normal size or 2 for double size. 0 resets to 1." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Shooting stars" Target="STAR_SHOOTING" Default="true|false" Mode="" Description="Enable occasional shooting stars when star brightness is above 0." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Minimum pause (seconds)" Target="STAR_SHOOTING_MIN" Default="30" Mode="" Description="5 to 3600 seconds between shooting stars. Keep at or below the maximum." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Maximum pause (seconds)" Target="STAR_SHOOTING_MAX" Default="90" Mode="" Description="5 to 3600 seconds between shooting stars. Keep at or above the minimum." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="User ID" Target="PUID" Default="99" Mode="" Description="Numeric user ID for appdata and the server process. Unraid nobody: 99. Image default: 1000." Type="Variable" Display="advanced" Required="true" Mask="false" />
+  <Config Name="Group ID" Target="PGID" Default="100" Mode="" Description="Numeric group ID for appdata and the server process. Unraid users: 100. Image default: 1000." Type="Variable" Display="advanced" Required="true" Mask="false" />
+  <Config Name="Debug logging" Target="DEBUG" Default="false|true" Mode="" Description="Write diagnostic events to the Docker log. Disable after troubleshooting." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Internal HTTP port" Target="PORT" Default="3080" Mode="" Description="Keep 3080. To change it, also adjust the container port target and WebUI placeholder in the XML. Normally change only the host port." Type="Variable" Display="advanced" Required="true" Mask="false" />
+  <Config Name="Internal data directory" Target="DATA_DIR" Default="/data" Mode="" Description="Keep /data. Must match the container path of the Appdata mapping. Change only the host path for normal use." Type="Variable" Display="advanced" Required="true" Mask="false" />
+</Container>
