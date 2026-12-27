@@ -4,7 +4,7 @@
 
 ## Hoerspielbox
 
-A German-language web player for children using Audiobookshelf. Browse covers, save favorites, use the sleep timer and optionally level loud playback. Requires a running Audiobookshelf server.
+A web player for children using Audiobookshelf, with a German or English interface. Browse covers, save favorites, use the sleep timer and optionally level loud playback. Requires a running Audiobookshelf server.
 
 [Project](https://github.com/Timo2488/Hoerspielbox) · [Support](https://github.com/Timo2488/Hoerspielbox/issues) · [Docker template](templates/hoerspielbox.xml) · [Konfiguration auf Deutsch](KONFIGURATION.md)
 
