@@ -9,7 +9,7 @@
   <Support>https://github.com/Timo2488/Hoerspielbox/issues</Support>
   <Project>https://github.com/Timo2488/Hoerspielbox</Project>
   <ReadMe>https://github.com/Timo2488/Hoerspielbox#readme</ReadMe>
-  <Overview>Hoerspielbox (Hörspielbox) is a web player for children with a German or English interface. Browse Audiobookshelf by cover, save favorites and use a sleep timer with an animated night sky. Optional loudness leveling reduces loud playback without changing the audio files. Use a separate Audiobookshelf account limited to the intended library.</Overview>
+  <Overview>Hoerspielbox (Hörspielbox) is a web player for children with a German or English interface. Browse Audiobookshelf by cover, group stories by series, author or folder, save favorites and use a sleep timer with an animated night sky. Optional loudness leveling reduces loud playback without changing the audio files. Use a separate Audiobookshelf account limited to the intended library.</Overview>
   <Requires>A reachable Audiobookshelf server and an API key for a restricted user. Use on a trusted network.</Requires>
   <Category>MediaApp:Books</Category>
   <WebUI>http://[IP]:[PORT:3080]</WebUI>
@@ -29,6 +29,9 @@
   <Config Name="Library ID" Target="LIBRARY_ID" Default="" Mode="" Description="Optional Audiobookshelf library ID. Leave blank for all accessible libraries. Restrict access on the server as well." Type="Variable" Display="always" Required="false" Mask="false" />
   <Config Name="Child name" Target="CHILD_NAME" Default="" Mode="" Description="Optional name shown in the title and bedtime greeting. Leave blank for a generic title." Type="Variable" Display="always" Required="false" Mask="false" />
   <Config Name="Interface language" Target="UI_LANGUAGE" Default="de|en" Mode="" Description="Language of the player interface and Docker log: de = German, en = English. Reload the page on the device after changing it." Type="Variable" Display="always" Required="false" Mask="false" />
+  <Config Name="Group stories by" Target="GROUP_BY" Default="off|series|author|folder" Mode="" Description="off shows every cover, series, author or folder stacks two or more titles. series and author need the matching metadata in Audiobookshelf. Reload the page after changing it." Type="Variable" Display="always" Required="false" Mask="false" />
+  <Config Name="Alphabet" Target="ALPHABET" Default="off|tabs|sections" Mode="" Description="Letter bar for jumping through the library: tabs adds index tabs to the covers, sections adds dividing lines. Reload the page after changing it." Type="Variable" Display="always" Required="false" Mask="false" />
+  <Config Name="Stack names" Target="STACK_NAMES" Default="false|true" Mode="" Description="Show the series, author or folder name below each stack and in the opened stack. Used only with grouping." Type="Variable" Display="always" Required="false" Mask="false" />
   <Config Name="Loudness leveling" Target="LOUDNESS" Default="false|true" Mode="" Description="Reduce loud playback using FFmpeg. First scan uses CPU and streams audio from Audiobookshelf. Originals stay unchanged." Type="Variable" Display="always" Required="false" Mask="false" />
   <Config Name="Target loudness (LUFS)" Target="LOUDNESS_TARGET" Default="-23" Mode="" Description="Range -40 to -10 LUFS. Lower values are quieter. Used only when leveling is enabled." Type="Variable" Display="advanced" Required="false" Mask="false" />
   <Config Name="Library refresh (minutes)" Target="REFRESH_MINUTES" Default="5" Mode="" Description="Whole minutes between client refreshes for stories and covers. 1 to 1440, or 0 to disable." Type="Variable" Display="advanced" Required="false" Mask="false" />

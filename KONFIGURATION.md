@@ -1,6 +1,6 @@
 # Hörspielbox auf Unraid
 
-Stand der Vorlage ist [Hoerspielbox v1.17.0](https://github.com/Timo2488/Hoerspielbox/tree/v1.17.0). Das öffentliche Template ist auf Englisch beschriftet. Die Oberfläche der Hörspielbox ist wahlweise deutsch oder englisch (`UI_LANGUAGE`, ab v1.17.0).
+Stand der Vorlage ist [Hoerspielbox v1.18.0](https://github.com/Timo2488/Hoerspielbox/tree/v1.18.0). Das öffentliche Template ist auf Englisch beschriftet. Die Oberfläche der Hörspielbox ist wahlweise deutsch oder englisch (`UI_LANGUAGE`, ab v1.17.0).
 
 ## Einrichtung
 
@@ -18,7 +18,7 @@ Stand der Vorlage ist [Hoerspielbox v1.17.0](https://github.com/Timo2488/Hoerspi
 
 Bei Portkonflikten nur den **Host-Port** ändern. Der interne PORT muss zum Container-Port und zum WebUI-Platzhalter passen. DATA_DIR muss dem Containerpfad entsprechen. Ein Wechsel des Hostpfads allein verschiebt keine Daten. Vor einer Migration den Datenordner sichern, einschließlich favorites.json, covers-v1 und loudness.json.
 
-## Alle 22 Umgebungsvariablen
+## Alle 25 Umgebungsvariablen
 
 Die Werte gelten für die Katalogvorlage. Weitere Optionen erscheinen in der erweiterten Ansicht. Die Zahlenbereiche beschreiben die App, das Unraid-Formular prüft sie nicht automatisch.
 
@@ -29,6 +29,9 @@ Die Werte gelten für die Katalogvorlage. Weitere Optionen erscheinen in der erw
 | LIBRARY_ID | leer | Optional eine Bibliothek auswählen. Leer zeigt alle zugänglichen Bibliotheken. |
 | CHILD_NAME | leer | Optionaler Name für Titel, Überschrift und Gute-Nacht-Gruß |
 | UI_LANGUAGE | de | Sprache der Oberfläche und der Docker-Logs, de oder en |
+| GROUP_BY | off | off zeigt alle Cover einzeln, series, author oder folder fasst ab zwei Titeln nach Serie, Autor oder Ordner zu einem Stapel zusammen. Ab v1.18.0. |
+| ALPHABET | off | Alphabetische Unterteilung mit Buchstabenleiste: tabs für Karteireiter, sections für Abschnitte mit Linie. Ab v1.18.0. |
+| STACK_NAMES | false | true zeigt die Namen unter den Stapeln und im geöffneten Stapel. Ab v1.18.0. |
 | LOUDNESS | false | true aktiviert die Messung mit FFmpeg und senkt laute Titel ab. Die erste Messung benötigt CPU und Netzwerk. |
 | LOUDNESS_TARGET | -23 | Ziel in LUFS, -40 bis -10. Kleinere Werte sind leiser. |
 | REFRESH_MINUTES | 5 | Aktualisierung in ganzen Minuten, 1 bis 1440. 0 schaltet sie aus. |
